@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Outfit Personality Mirror</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./style.css" />
+  <!-- Teachable Machine (TensorFlow.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.16.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.4/dist/teachablemachine-image.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <h1>👕 Outfit Personality Mirror</h1>
+
+    <div class="controls">
+      <button id="btnFemale" class="btn">Load Female Model</button>
+      <button id="btnMale" class="btn">Load Male Model</button>
+      <button id="btnStop" class="btn btn-secondary" disabled>Stop Camera</button>
+    </div>
+
+    <p id="status" class="status">Pick a model to start.</p>
+
+    <div class="stage">
+      <div class="video-wrap">
+        <video id="webcam" autoplay playsinline muted></video>
+        <canvas id="canvas" class="hidden"></canvas>
+      </div>
+
+      <div class="panel">
+        <div class="pred">
+          <div class="pred-title">Detected Outfit</div>
+          <div id="predLabel" class="pred-label">—</div>
+          <div id="predConf" class="pred-conf">—</div>
+        </div>
+
+        <div class="personality">
+          <div class="pers-title">Personality Insight</div>
+          <div id="personalityText" class="pers-text">—</div>
+        </div>
+
+        <div class="probs">
+          <div class="probs-title">Class Probabilities</div>
+          <div id="probsList" class="probs-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <small>
+        Runs entirely in your browser. No images are uploaded.
+      </small>
+    </footer>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
